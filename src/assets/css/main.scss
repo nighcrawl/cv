@@ -1,10 +1,8 @@
-@import "./_partials/fonts";
-@import "./_partials/vars";
-@import "./_partials/normalize";
-@import "./_partials/layout";
-@import "./_partials/typo";
-@import "./_partials/buttons";
-@import "./_partials/lists";
-@import "./_partials/cards";
+@use "./_partials/fonts";
+@use "./_partials/tokens";
+@use "./_partials/normalize";
+@use "./_partials/base";
+@use "./_partials/chrome";
+@use "./_partials/file";
 
-@import "./_partials/print";
+@use "./_partials/print";

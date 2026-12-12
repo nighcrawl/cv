@@ -1,0 +1,96 @@
+html {
+  background: var(--ch-surface);
+  color: var(--ch-text);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ch-font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+p {
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+h1, h2, h3 {
+  font-family: var(--ch-font-mono);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  hyphens: manual;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Liens : couleur du texte, soulignés en permanence (§6) */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--ch-text-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 120ms ease, background-color 120ms ease;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration-color: var(--ch-accent);
+    text-decoration-thickness: 2px;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--ch-accent);
+  outline-offset: 3px;
+}
+
+/* Le seul mot surligné de la page */
+mark {
+  background: var(--ch-mark-bg);
+  color: var(--ch-on-accent);
+  padding: 0 0.15em;
+  border-radius: 2px;
+}
+
+strong {
+  font-weight: 650;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  font-family: var(--ch-font-mono);
+  font-size: var(--step--1);
+  color: var(--ch-text);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--ch-border-strong);
+  border-radius: var(--ch-radius-sm);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--ch-surface-alt);
+  }
+}

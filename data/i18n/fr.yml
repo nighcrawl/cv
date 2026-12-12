@@ -8,3 +8,6 @@ labels:
   switchTo: "English version"
   resumeSources: "Les sources de mon CV sont"
   availableOnGitHub: "disponibles sur GitHub."
+  openFiles: "Fichiers ouverts"
+  current: "en poste"
+  pdfTitle: "Télécharger mon CV au format PDF"

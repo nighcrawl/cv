@@ -28,10 +28,9 @@
     <meta name="description" content="Curriculum vitæ de {{ site.identity.name }}. {{ site.identity.title }} {{ preposition }} {{ site.identity.location }}">
     <meta name="revisit-after" content="7 days">
     
-    <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/nunito/nunito-400.woff2' | url }}" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/nunito/nunito-700.woff2' | url }}" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/nunito/nunito-400-italic.woff2' | url }}" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/nunito/nunito-700-italic.woff2' | url }}" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/geist/geist-variable.woff2' | url }}" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/geist/geist-mono-variable.woff2' | url }}" crossorigin>
+    <meta name="color-scheme" content="dark light">
 
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | url }}">
 
@@ -39,20 +38,34 @@
     <link rel="alternate" href="{{ xdefault | url }}" hreflang="x-default">
   </head>
   <body>
-    <div class="wrapper">
+    {# Barre d'onglets : chaque page est un fichier ouvert dans un éditeur (DESIGN.md §8.1) #}
+    <header class="chrome">
+      <span class="chrome__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <nav class="tabs" aria-label="{{ i18n.labels.openFiles }}">
+        <a class="tab" href="{{ '/' | url }}" hreflang="fr" lang="fr"{% if lang != 'en' %} aria-current="page"{% endif %}>cv.fr.md</a>
+        <a class="tab" href="{{ '/en/' | url }}" hreflang="en" lang="en"{% if lang == 'en' %} aria-current="page"{% endif %}>cv.en.md</a>
+        <a class="tab" href="{{ path_pdf | url }}" title="{{ i18n.labels.pdfTitle }}">cv.pdf</a>
+      </nav>
+    </header>
 
-      <small><a href="{{ switch_href | url }}" class="switch-lang" lang="{{ switch_lang }}">{{ i18n.labels.switchTo }}</a></small>
+    <main class="file" id="main">{% block content %}{% endblock %}</main>
 
-      <main class="page">{% block content %}{% endblock %}</main>
+    {# Pied de site (DESIGN.md §8.8) : clin d'œil calculé, pas inventé #}
+    <footer class="site-footer">
+      <p class="site-footer__name">{{ site.identity.name }}</p>
+      <p class="site-footer__links">
+        <a class="btn" href="{{ path_pdf | url }}" id="download" title="{{ i18n.labels.pdfTitle }}">{{ i18n.labels.pdf }}</a>
+        <span>{{ i18n.labels.resumeSources }} <a href="https://github.com/nighcrawl/cv">{{ i18n.labels.availableOnGitHub }}</a></span>
+      </p>
+      <p class="site-footer__wink"><span id="wc" hidden></span><span id="eof">EOF</span></p>
+    </footer>
 
-      {# scripts EXACTS du layout fourni #}
-      <script src="{{ '/assets/js/main.js' | url }}" charset="utf-8"></script>
-      <script>
-        var _gaq=[['_setAccount','UA-1952233-6'],['_trackPageview']];
-        (function(d,t){var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
-        g.src=('https:'==location.protocol?'//ssl':'//www')+'.google-analytics.com/ga.js';
-        s.parentNode.insertBefore(g,s)}(document,'script'));
-      </script>
-    </div>
+    <script src="{{ '/assets/js/main.js' | url }}" charset="utf-8"></script>
+    <script>
+      var _gaq=[['_setAccount','UA-1952233-6'],['_trackPageview']];
+      (function(d,t){var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
+      g.src=('https:'==location.protocol?'//ssl':'//www')+'.google-analytics.com/ga.js';
+      s.parentNode.insertBefore(g,s)}(document,'script'));
+    </script>
   </body>
 </html>

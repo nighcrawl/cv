@@ -7,6 +7,7 @@ const siteSchema = z.object({
   identity: z.object({
     name: z.string(),
     title: z.string(),
+    highlight: z.string().optional(), // un seul mot surligné en jaune par page
     summary: z.string().optional(),
     location: z.string().optional(),
     email: z.string().optional(),

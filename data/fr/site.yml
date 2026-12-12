@@ -1,6 +1,7 @@
 identity:
   name: "Ange Chierchia"
   title: "Développeur WordPress senior · Gutenberg & front-end"
+  highlight: "WordPress"
   summary: "Plus de 15 ans de développement web, dont 8 sur WordPress en agence. Thèmes et blocs Gutenberg sur mesure, et déploiement continu via GitLab CI : 2 min par mise en production au lieu de 15–20. Auteur du plugin open source Blockshifter."
   location: "Metz, France"
   email: "ange.chierchia+job@gmail.com"
