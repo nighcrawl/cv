@@ -20,9 +20,11 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--ch-del);
-      &:nth-child(2) { background: var(--ch-accent); }
-      &:nth-child(3) { background: var(--ch-add); }
+      /* Couleurs fixes, identiques en clair et en sombre (proches de macOS).
+         Décoratives et aria-hidden : pas de contrainte de contraste. */
+      background: #f87171;
+      &:nth-child(2) { background: #f5c542; }
+      &:nth-child(3) { background: #4ade80; }
     }
   }
 }
