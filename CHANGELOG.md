@@ -1,3 +1,10 @@
+# [3.20.0](https://github.com/nighcrawl/cv/compare/v3.19.0...v3.20.0) (2026-12-12)
+
+
+### Features
+
+* **styles:** refonte graphique au thème « éditeur sombre » de chierchia.fr ([e1f58aa](https://github.com/nighcrawl/cv/commit/e1f58aabb9ce06a710e2d67143c958e2fca113bc))
+
 # [3.19.0](https://github.com/nighcrawl/cv/compare/v3.18.0...v3.19.0) (2026-11-20)
 
 
