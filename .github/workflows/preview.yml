@@ -4,9 +4,11 @@ name: Preview (GitHub Pages)
 # La prod reste sur OVH (release_deploy.yml) : ce workflow n'y touche pas.
 # Prérequis : Settings > Environments > github-pages doit autoriser la branche de la PR.
 
+# Déclenché sur push (et non pull_request) : la règle d'environnement porte sur le nom
+# de branche, alors qu'un pull_request déploie depuis refs/pull/N/merge.
 on:
-  pull_request:
-    branches: [ master ]
+  push:
+    branches-ignore: [ master, develop, 'dependabot/**' ]
   workflow_dispatch:
 
 permissions:
@@ -20,8 +22,6 @@ concurrency:
 
 jobs:
   preview:
-    # pas de preview pour les PR venant de forks ni pour dependabot
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
