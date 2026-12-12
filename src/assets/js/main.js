@@ -49,4 +49,16 @@ document.addEventListener('DOMContentLoaded', function () {
     var relative = relativeTime(start, end, lang);
     el.innerHTML = relative;
   });
+
+  // Clin d'œil du pied de site : nombre de mots réellement compté sur la page (DESIGN.md §1, honnêteté).
+  var main = document.getElementById('main');
+  var wc = document.getElementById('wc');
+  if (main && wc) {
+    var words = (main.innerText || main.textContent).trim().split(/\s+/).filter(Boolean).length;
+    var fmt = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB').format(words);
+    wc.textContent = 'wc -w ' + (lang === 'en' ? 'cv.en.md' : 'cv.fr.md') + ' → ' + fmt;
+    wc.hidden = false;
+    var eof = document.getElementById('eof');
+    if (eof) eof.hidden = true;
+  }
 });

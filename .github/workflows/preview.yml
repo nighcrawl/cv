@@ -1,0 +1,48 @@
+name: Preview (GitHub Pages)
+
+# Prévisualisation d'une PR sur https://nighcrawl.github.io/cv/
+# La prod reste sur OVH (release_deploy.yml) : ce workflow n'y touche pas.
+# Prérequis : Settings > Pages source = « GitHub Actions », et
+# Settings > Environments > github-pages autorise les motifs claude/* et preview/*.
+# Une seule preview à la fois : le dernier push gagne.
+
+# Déclenché sur push (et non pull_request) : la règle d'environnement porte sur le nom
+# de branche, alors qu'un pull_request déploie depuis refs/pull/N/merge.
+on:
+  push:
+    # doit correspondre aux motifs autorisés dans Settings > Environments > github-pages
+    branches: [ 'claude/**', 'preview/**' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      ELEVENTY_PATH_PREFIX: "/cv/"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run pdf
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

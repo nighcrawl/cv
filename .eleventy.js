@@ -70,12 +70,30 @@ export default function(eleventyConfig) {
     })
   }
 
+
+  // isoMonth: "2018-12-01" -> "2018-12" (méta mono, convention « fichier »)
+  const isoMonth = (value) => dateAttr(value).slice(0, 7);
+
+  // markWord: entoure la première occurrence de `word` d'un <mark>.
+  // Un seul mot surligné par page (DESIGN.md §1) : choisi à la main dans site.yml.
+  const escapeHtml = (s) => String(s ?? "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const markWord = (text, word) => {
+    const safe = escapeHtml(text);
+    if (!word) return safe;
+    const w = escapeHtml(word);
+    const i = safe.indexOf(w);
+    return i < 0 ? safe : `${safe.slice(0, i)}<mark>${w}</mark>${safe.slice(i + w.length)}`;
+  };
+
   // Enregistre les filtres Nunjucks
   eleventyConfig.addFilter("dateFmt", dateFmt);
   eleventyConfig.addFilter("dateOr", dateOr);
   eleventyConfig.addFilter("dateAttr", dateAttr);
   eleventyConfig.addFilter("relativeMonths", relativeMonths);
   eleventyConfig.addFilter("sortByDateDesc", sortByDateDesc);
+  eleventyConfig.addFilter("isoMonth", isoMonth);
+  eleventyConfig.addFilter("markWord", markWord);
 
   // au lieu de copier tout le dossier assets
   eleventyConfig.addPassthroughCopy({ "src/assets/css/main.css": "assets/css/main.css" });

@@ -1,0 +1,102 @@
+/* Barre d'onglets (§8.1) */
+.chrome {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  background: var(--ch-chrome);
+  border-bottom: 1px solid var(--ch-border);
+  padding: 0 1rem;
+  font-family: var(--ch-font-mono);
+  font-size: var(--step--1);
+
+  &__dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+
+    i {
+      display: block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      /* Couleurs fixes, identiques en clair et en sombre (proches de macOS).
+         Décoratives et aria-hidden : pas de contrainte de contraste. */
+      background: #f87171;
+      &:nth-child(2) { background: #f5c542; }
+      &:nth-child(3) { background: #4ade80; }
+    }
+  }
+}
+
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  scroll-snap-align: start;
+  white-space: nowrap;
+  color: var(--ch-text-muted);
+  text-decoration: none;
+  border-top: 3px solid transparent;
+  border-right: 1px solid var(--ch-border);
+
+  &:first-child {
+    border-left: 1px solid var(--ch-border);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--ch-text);
+  }
+
+  &[aria-current="page"] {
+    color: var(--ch-text);
+    background: var(--ch-surface);
+    border-top-color: var(--ch-accent);
+    /* recouvre le filet bas de la barre : l'onglet actif « ouvre » sur la page */
+    margin-bottom: -1px;
+  }
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+/* Pied de site (§8.8) */
+.site-footer {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1.25rem 1rem;
+  background: var(--ch-chrome);
+  border-top: 1px solid var(--ch-border);
+  font-family: var(--ch-font-mono);
+  font-size: var(--step--1);
+  color: var(--ch-text-muted);
+
+  p {
+    margin: 0;
+  }
+
+  &__name {
+    color: var(--ch-text);
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+}

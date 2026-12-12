@@ -1,0 +1,192 @@
+/* Fichier ouvert (§8.2) adapté au CV */
+.file {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--measure) + 2rem);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3rem) 1rem clamp(2.5rem, 6vw, 4rem);
+}
+
+.file__header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1.25rem;
+  align-items: center;
+}
+
+.file__portrait {
+  width: clamp(72px, 14vw, 112px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--ch-radius-md);
+}
+
+.file__intro > * {
+  margin: 0;
+}
+
+.kicker {
+  font-family: var(--ch-font-mono);
+  font-size: var(--step--1);
+  color: var(--ch-text-muted);
+  margin-bottom: 0.25rem !important;
+}
+
+.file__title {
+  font-size: var(--step-4);
+}
+
+.file__role {
+  font-family: var(--ch-font-mono);
+  font-size: var(--step-0);
+  color: var(--ch-text-soft);
+  margin-top: 0.5rem !important;
+  hyphens: manual;
+}
+
+.file__lede,
+.contact {
+  grid-column: 1 / -1;
+}
+
+.file__lede {
+  color: var(--ch-text-soft);
+  margin: 1.5rem 0 0;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  font-family: var(--ch-font-mono);
+  font-size: var(--step--1);
+
+  li::before {
+    content: "→ ";
+    content: "→ " / "";
+    color: var(--ch-text-muted);
+  }
+}
+
+/* Sections : préfixes markdown en muet, non lus (§8.6) */
+.section {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ch-border);
+}
+
+.section__title {
+  font-size: var(--step-2);
+  margin: 0 0 1.25rem;
+
+  &::before {
+    content: "## ";
+    content: "## " / "";
+    color: var(--ch-text-muted);
+    font-weight: 400;
+  }
+}
+
+/* Compétences */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem 2rem;
+  margin: 0;
+
+  dt {
+    font-family: var(--ch-font-mono);
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0.125rem 0 0;
+    color: var(--ch-text-soft);
+  }
+}
+
+/* Entrées façon listing (§8.5) */
+.entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entry {
+  & + & {
+    margin-top: 2rem;
+  }
+
+  > p {
+    margin: 0.5rem 0 0;
+  }
+
+  .entries--compact & + & {
+    margin-top: 1.25rem;
+  }
+}
+
+.entry__meta {
+  font-family: var(--ch-font-mono);
+  font-size: var(--step--1);
+  color: var(--ch-text-muted);
+  margin: 0 !important;
+
+  .relative-time:not(:empty)::before {
+    content: "· ";
+  }
+}
+
+.entry__title {
+  font-size: var(--step-1);
+  margin: 0.25rem 0 0;
+
+  &::before {
+    content: "### ";
+    content: "### " / "";
+    color: var(--ch-text-muted);
+    font-weight: 400;
+  }
+}
+
+.entry__org {
+  font-family: var(--ch-font-mono);
+  font-size: var(--step--1);
+  color: var(--ch-text-soft);
+  margin-top: 0.25rem !important;
+}
+
+.entry__sep {
+  color: var(--ch-text-muted);
+}
+
+.entry__label {
+  color: var(--ch-text-soft);
+}
+
+/* Listes à puce « - » en mono muet */
+.dash {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+
+  li {
+    padding-left: 1.5ch;
+    text-indent: -1.5ch;
+  }
+
+  li::before {
+    content: "- ";
+    content: "- " / "";
+    font-family: var(--ch-font-mono);
+    color: var(--ch-text-muted);
+  }
+}
+
+.projects {
+  columns: 2 14rem;
+  column-gap: 2rem;
+}

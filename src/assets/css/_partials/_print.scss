@@ -1,77 +1,99 @@
-/* === PRINT === */
+/* Impression (§10) : toujours en clair (tokens forcés dans _tokens.scss),
+   sans barre d'onglets, sans pastilles, sans pied de site. */
 @media print {
   @page {
     size: A4;
     margin: 10mm 10mm 12mm 10mm;
   }
 
-  /* A4 portrait */
   html,
   body {
+    background: #fff;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
   body {
-    font-family: Nunito, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 10.5pt;
+    display: block;
+    min-height: 0;
+    font-size: 9.5pt;
     line-height: 1.35;
   }
 
-  .wrapper {
-    max-width: none;
-  }
-
-  /* Nettoyage visuel */
-  .card {
-    box-shadow: none !important;
-  }
-
-  .btn,
-  .switch-lang,
+  .chrome,
+  .site-footer,
+  .file__portrait,
   .no-print,
   script {
     display: none !important;
   }
 
+  .file {
+    max-width: none;
+    padding: 0;
+  }
+
+  .file__header {
+    display: block;
+  }
+
+  .file__title { font-size: 22pt; }
+  .file__role { font-size: 10.5pt; margin-top: 2pt !important; }
+  .file__lede { margin-top: 8pt; }
+  .contact { margin-top: 6pt; font-size: 8.5pt; }
+
+  .section {
+    margin-top: 12pt;
+    padding-top: 8pt;
+    border-top-color: var(--ch-border-strong);
+  }
+
+  .section__title {
+    font-size: 13pt;
+    margin-bottom: 6pt;
+  }
+
+  .entry__title { font-size: 10.5pt; }
+  .entry__meta,
+  .entry__org { font-size: 8.5pt; }
+
+  .entry {
+    break-inside: avoid;
+  }
+
+  .entry + .entry { margin-top: 9pt; }
+  .entries--compact .entry + .entry { margin-top: 6pt; }
+  .entry > p { margin-top: 3pt; }
+
+  .skills {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6pt 14pt;
+  }
+
+  .section__title,
+  .entry__title {
+    break-after: avoid;
+  }
+
   a {
-    color: inherit;
     text-decoration: none;
   }
 
-  /* Éviter les coupures moches */
-  .card,
-  .list__item {
-    break-inside: avoid;
-    page-break-inside: avoid;
+  /* URL affichée après les liens externes, sauf ancres et liens dont le texte est déjà l'URL */
+  .file a[href^="http"]:not(.no-print-url)::after {
+    content: " (" attr(href) ")";
+    font-family: var(--ch-font-mono);
+    font-size: 0.8em;
+    color: var(--ch-text-muted);
+    overflow-wrap: anywhere;
   }
 
-  /* Skills en deux colonnes */
-  #skills .list {
-    column-count: 3;
-  }
-
-  #jobs .list ul.projects {
-    column-count: 2;
-  }
-
-  h2,
-  h3 {
-    break-after: avoid;
-    page-break-after: avoid;
-  }
-
-  section {
-    break-before: avoid;
-  }
-
-  /* Durées : afficher la version SSR, masquer la version JS */
+  /* Durées : calculées au chargement, donc fausses sur papier dans six mois */
   .relative-time {
     display: none !important;
   }
-}
 
-/* Par sécurité : masquer la fallback SSR à l’écran */
-.relative-time--ssr {
-  display: none;
+  mark {
+    background: var(--ch-mark-bg) !important;
+  }
 }

@@ -1,77 +1,48 @@
-{# ===== HEADER ===== #}
 {% include "header.njk" %}
 
-{# ===== COMPÉTENCES ===== #}
-<section class="section" id="skills">
-  <h2 class="section__title">{{ i18n.labels.skills }}</h2>
-  <ol class="list">
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <h2 class="section__title" id="skills-title">{{ i18n.labels.skills }}</h2>
+  <dl class="skills">
     {% for group in site.skills %}
-      <li class="list__item">
-        <div class="card">
-          <h3 class="card__title">{{ group.group }}</h3>
-          <div class="card__description">
-            <p>{{ group.items | join(', ') }}</p>
-          </div>
-        </div>
-      </li>
+      <div class="skills__group">
+        <dt>{{ group.group }}</dt>
+        <dd>{{ group.items | join(', ') }}</dd>
+      </div>
     {% endfor %}
-  </ol>
+  </dl>
 </section>
 
-{# ===== EXPÉRIENCES ===== #}
-<section class="section" id="jobs">
-  <h2 class="section__title">{{ i18n.labels.experience }}</h2>
-  <ol class="list">
+<section class="section" id="jobs" aria-labelledby="jobs-title">
+  <h2 class="section__title" id="jobs-title">{{ i18n.labels.experience }}</h2>
+  <ol class="entries" role="list">
     {% for xp in site.experience | sortByDateDesc %}
       {% include "section-experience.njk" %}
     {% endfor %}
   </ol>
 </section>
 
-{# ===== FORMATIONS ===== #}
-<section class="section" id="diplomas">
-  <h2 class="section__title">{{ i18n.labels.education }}</h2>
-  <ol class="list">
+<section class="section" id="diplomas" aria-labelledby="diplomas-title">
+  <h2 class="section__title" id="diplomas-title">{{ i18n.labels.education }}</h2>
+  <ol class="entries" role="list">
     {% for edu in site.education %}
       {% include "section-education.njk" %}
     {% endfor %}
   </ol>
 </section>
 
-{# ===== DIVERS ===== #}
 {% if site.extras %}
-<section class="section" id="misc">
-  <h2 class="section__title">{{ i18n.labels.extras }}</h2>
-  <ol class="list">
+<section class="section" id="misc" aria-labelledby="misc-title">
+  <h2 class="section__title" id="misc-title">{{ i18n.labels.extras }}</h2>
+  <ol class="entries entries--compact" role="list">
     {% for e in site.extras %}
-      <li class="list__item">
-        <div class="card">
-          <div class="card__meta">
-            {% if e.date %}<span class="date--start">{{ e.date | dateFmt(lang,'shortMonthYear') }}</span>{% endif %}
-            {% if e.end %}<span class="date--end">{{ e.end | dateFmt(lang,'shortMonthYear') }}</span>{% endif %}
-          </div>
-          <div class="card__description">
-            <p>{{ e.title | safe }}</p>
-          </div>
-        </div>
+      <li class="entry">
+        <p class="entry__meta">
+          {% if e.date %}<time datetime="{{ e.date | isoMonth }}">{{ e.date | isoMonth }}</time>{% endif %}
+          {% if e.end %}<span aria-hidden="true">→</span><span class="visually-hidden">–</span> <time datetime="{{ e.end | isoMonth }}">{{ e.end | isoMonth }}</time>{% endif %}
+        </p>
+        <p>{{ e.title | safe }}</p>
       </li>
     {% endfor %}
   </ol>
 </section>
 {% endif %}
-
-{# ===== FOOTER ===== #}
-{% if lang == 'en' %}
-  {% set pdf_link = '/en/cv.pdf' %}
-{% else %}
-  {% set pdf_link = '/cv.pdf' %}
-{% endif %}
-
-<footer class="card">
-  <a class="btn" href="{{ pdf_link | url }}" id="download" title="{% if lang == 'en' %}Download my resume as PDF{% else %}Télécharger mon CV au format PDF{% endif %}">
-    {{ i18n.labels.pdf }}
-  </a>
-  <p class="small-text">
-    {{ i18n.labels.resumeSources}} <a href="https://github.com/nighcrawl/cv">{{ i18n.labels.availableOnGitHub}}</a>
-  </p>
-</footer>

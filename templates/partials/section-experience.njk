@@ -1,41 +1,23 @@
-{# Rendu EXACT de chaque expérience, au format de ta page #}
-<li class="list__item">
-  <div class="card">
-    <h3 class="card__title">{{ xp.role }}</h3>
-    <div class="card__meta">
-      <span class="date--start">{{ xp.start | dateFmt(lang, 'shortMonthYear') }}</span>
-      {% if xp.end %}
-        <span class="date--end">{{ xp.end | dateFmt(lang, 'shortMonthYear') }}</span>
-        <span class="relative-time" data-start="{{ xp.start | dateAttr }}" data-end="{{ xp.end | dateAttr }}"></span>
-      {% else %}
-        <span class="date--end">{% if lang == 'en' %}Actual position{% else %}En poste{% endif %}</span>
-        <span class="relative-time" data-start="{{ xp.start | dateAttr }}"></span>
-      {% endif %}
-    </div>
-
-    <div class="card__description">
-      <div class="company">
-        {% if xp.url %}
-          <a href="{{ xp.url }}" class="company__name">{{ xp.company }}</a>, <span class="company__location">{{ xp.location }}</span>
-        {% else %}
-          <span class="company__name">{{ xp.company }}</span>, <span class="company__location">{{ xp.location }}</span>
-        {% endif %}
-      </div>
-
-      {% if xp.description %}
-        {% for p in xp.description %}
-          <p>{{ p }}</p>
-        {% endfor %}
-      {% endif %}
-
-      {% if xp.projects %}
-        <p>{% if lang == 'en' %}Some projects I worked on:{% else %}Quelques projets sur lesquels j'ai travaillé&nbsp;:{% endif %}</p>
-        <ul class="projects">
-          {% for p in xp.projects %}
-            <li><a href="{{ p.url }}">{{ p.name }}</a></li>
-          {% endfor %}
-        </ul>
-      {% endif %}
-    </div>
-  </div>
+<li class="entry">
+  <p class="entry__meta">
+    <time datetime="{{ xp.start | isoMonth }}">{{ xp.start | isoMonth }}</time>
+    <span aria-hidden="true">→</span><span class="visually-hidden">–</span>
+    {% if xp.end %}<time datetime="{{ xp.end | isoMonth }}">{{ xp.end | isoMonth }}</time>{% else %}<span class="entry__current">{{ i18n.labels.current }}</span>{% endif %}
+    <span class="relative-time" data-start="{{ xp.start | dateAttr }}"{% if xp.end %} data-end="{{ xp.end | dateAttr }}"{% endif %}></span>
+  </p>
+  <h3 class="entry__title">{{ xp.role }}</h3>
+  <p class="entry__org">
+    {% if xp.url %}<a href="{{ xp.url }}">{{ xp.company }}</a>{% else %}{{ xp.company }}{% endif %}{% if xp.location %} <span class="entry__sep" aria-hidden="true">·</span> {{ xp.location }}{% endif %}
+  </p>
+  {% for p in xp.description %}
+    <p>{{ p }}</p>
+  {% endfor %}
+  {% if xp.projects %}
+    <p class="entry__label">{% if lang == 'en' %}Some projects I worked on:{% else %}Quelques projets sur lesquels j’ai travaillé&nbsp;:{% endif %}</p>
+    <ul class="dash projects">
+      {% for p in xp.projects %}
+        <li><a href="{{ p.url }}">{{ p.name }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
 </li>

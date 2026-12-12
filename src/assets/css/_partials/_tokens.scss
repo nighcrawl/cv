@@ -1,0 +1,85 @@
+/* Tokens --ch-* repris du DESIGN.md de chierchia.fr (§9.1).
+   Sombre par défaut, clair si le système le demande ou si [data-theme="light"] le force. */
+
+$ch-dark: (
+  surface: #14161b,
+  surface-alt: #1c1f26,
+  chrome: #0d0f13,
+  text: #e8e8ea,
+  text-soft: #b9bcc4,
+  text-muted: #9095a0,
+  border: #262a32,
+  border-strong: #686e7a,
+  accent: #f5c542,
+  on-accent: #14161b,
+  mark-bg: #f5c542,
+  add: #4ade80,
+  todo: #fb923c,
+  del: #f87171,
+  add-bg: rgba(74, 222, 128, .10),
+  accent-bg: rgba(245, 197, 66, .14),
+);
+
+$ch-light: (
+  surface: #fafaf7,
+  surface-alt: #f1f0eb,
+  chrome: #eeede8,
+  text: #1b1d22,
+  text-soft: #3d414a,
+  text-muted: #5b606a,
+  border: #e2e0d9,
+  border-strong: #86837b,
+  accent: #7a5d00,
+  on-accent: #1b1d22,
+  mark-bg: #f5c542,
+  add: #166534,
+  todo: #c2410c,
+  del: #b91c1c,
+  add-bg: rgba(22, 163, 74, .12),
+  accent-bg: rgba(245, 197, 66, .25),
+);
+
+@mixin ch-tokens($map, $scheme) {
+  color-scheme: $scheme;
+  @each $name, $value in $map {
+    --ch-#{$name}: #{$value};
+  }
+}
+
+:root,
+:root[data-theme="dark"] {
+  @include ch-tokens($ch-dark, dark);
+  --ch-radius-sm: 4px;
+  --ch-radius-md: 8px;
+
+  --ch-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ch-font-body: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Échelle fluide (§5) */
+  --step--1: clamp(0.875rem, 0.8506rem + 0.1087vw, 0.9375rem);
+  --step-0: clamp(1.0625rem, 1.0136rem + 0.2174vw, 1.1875rem);
+  --step-1: clamp(1.25rem, 1.1522rem + 0.4348vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.3533rem + 0.6522vw, 1.875rem);
+  --step-3: clamp(1.8125rem, 1.6168rem + 0.8696vw, 2.3125rem);
+  --step-4: clamp(2.1875rem, 1.9185rem + 1.1957vw, 2.875rem);
+
+  --measure: 68ch;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    @include ch-tokens($ch-light, light);
+  }
+}
+
+:root[data-theme="light"] {
+  @include ch-tokens($ch-light, light);
+}
+
+/* Impression : toujours en clair (§10), quel que soit le mode */
+@media print {
+  :root,
+  :root[data-theme] {
+    @include ch-tokens($ch-light, light);
+  }
+}
