@@ -1,0 +1,45 @@
+name: Preview (GitHub Pages)
+
+# Prévisualisation d'une PR sur https://nighcrawl.github.io/cv/
+# La prod reste sur OVH (release_deploy.yml) : ce workflow n'y touche pas.
+# Prérequis : Settings > Environments > github-pages doit autoriser la branche de la PR.
+
+on:
+  pull_request:
+    branches: [ master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    # pas de preview pour les PR venant de forks ni pour dependabot
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      ELEVENTY_PATH_PREFIX: "/cv/"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run pdf
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
